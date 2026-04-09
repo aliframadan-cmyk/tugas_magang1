@@ -11,6 +11,7 @@ const Login = () => {
   const onFinish = (values) => {
     if (values.email === 'ramadhanalif406@gmail.com' && values.password === '23312025') {
       message.success('Login Berhasil!');
+      localStorage.setItem('isLoggedIn', 'true');
       navigate('/');
     } else {
       message.error('Email atau Password salah! Harap periksa kembali.');

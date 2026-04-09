@@ -118,36 +118,8 @@ const notesData = [
 const Notes = () => {
     return (
         <div style={{ padding: '32px', background: '#ffffff', minHeight: '100vh', fontFamily: "'Inter', sans-serif" }}>
-            
-            {/* GLOBAL HEADER */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px' }}>
-                <div style={{ 
-                    display: 'flex', alignItems: 'center', width: '380px', border: '1px solid #FF987A', 
-                    borderRadius: '6px', padding: '8px 16px', background: '#fff' 
-                }}>
-                    <SearchOutlined style={{ color: '#FF5C00', fontSize: '18px', marginRight: '12px' }} />
-                    <input placeholder="Search" style={{ border: 'none', outline: 'none', flex: 1, fontSize: '15px', color: '#1f1f1f', background: 'transparent' }} />
-                    <div style={{ display: 'flex', gap: '6px' }}>
-                        <div style={{ background: '#FFF0E6', color: '#FF5C00', padding: '2px 6px', borderRadius: '4px', fontSize: '13px', fontWeight: 600 }}>⌘</div>
-                        <div style={{ background: '#FFF0E6', color: '#FF5C00', padding: '2px 6px', borderRadius: '4px', fontSize: '13px', fontWeight: 600 }}>F</div>
-                    </div>
-                </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-                    <div style={{ 
-                        width: '42px', height: '42px', border: '1px solid #f0f0f0', borderRadius: '10px', 
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'relative', cursor: 'pointer'
-                    }}>
-                        <BellOutlined style={{ fontSize: '20px', color: '#595959' }} />
-                        <div style={{ position: 'absolute', top: '10px', right: '10px', width: '6px', height: '6px', background: '#ff4d4f', borderRadius: '50%', border: '1px solid #fff' }}></div>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}>
-                        <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Harsh&backgroundColor=f0f0f0" alt="avatar" style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#f5f5f5', objectFit: 'cover' }} />
-                        <Text style={{ fontWeight: 600, fontSize: '15px' }}>Harsh</Text>
-                        <DownOutlined style={{ fontSize: '12px', color: '#1f1f1f', fontWeight: 'bold' }} />
-                    </div>
-                </div>
-            </div>
+
 
             {/* HEADER TOOLBAR */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '32px', borderBottom: '1px solid #f0f0f0', paddingBottom: '24px' }}>
@@ -163,12 +135,12 @@ const Notes = () => {
             <Row gutter={[24, 24]} style={{ display: 'flex', flexWrap: 'wrap' }}>
                 {notesData.map(item => (
                     <Col span={8} key={item.id} style={{ display: 'flex' }}>
-                        <Card 
+                        <Card
                             bodyStyle={{ padding: 0, display: 'flex', flexDirection: 'column', height: '100%', width: '100%' }}
-                            style={{ 
-                                borderRadius: '8px', 
-                                border: '1px solid #f0f0f0', 
-                                overflow: 'hidden', 
+                            style={{
+                                borderRadius: '8px',
+                                border: '1px solid #f0f0f0',
+                                overflow: 'hidden',
                                 width: '100%',
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -182,41 +154,41 @@ const Notes = () => {
                                     {item.tags.map(t => {
                                         const s = TAG_STYLES[t] || { bg: '#eee', color: '#111' };
                                         return (
-                                            <span key={t} style={{ 
-                                                background: s.bg, color: s.color, padding: '4px 10px', 
-                                                borderRadius: '4px', fontSize: '11px', fontWeight: 600 
+                                            <span key={t} style={{
+                                                background: s.bg, color: s.color, padding: '4px 10px',
+                                                borderRadius: '4px', fontSize: '11px', fontWeight: 600
                                             }}>
                                                 {t}
                                             </span>
                                         );
                                     })}
                                 </div>
-                                
+
                                 {/* Title */}
                                 <div style={{ fontWeight: 700, fontSize: '16px', color: '#1a1a2e', marginBottom: '16px' }}>
                                     {item.title}
                                 </div>
-                                
+
                                 {/* Content */}
                                 <div style={{ fontSize: '13px' }}>
                                     {item.content}
                                 </div>
                             </div>
-                            
+
                             {/* Card Footer */}
-                            <div style={{ 
-                                padding: '16px 24px', 
-                                borderTop: '1px solid #f0f0f0', 
-                                display: 'flex', 
-                                justifyContent: 'space-between', 
+                            <div style={{
+                                padding: '16px 24px',
+                                borderTop: '1px solid #f0f0f0',
+                                display: 'flex',
+                                justifyContent: 'space-between',
                                 alignItems: 'center',
                                 background: '#fafafa'
                             }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                                    <img 
-                                        src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.author.seed}`} 
+                                    <img
+                                        src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${item.author.seed}`}
                                         alt={item.author.name}
-                                        style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#fff', border: '1px solid #e8e8e8' }} 
+                                        style={{ width: '28px', height: '28px', borderRadius: '50%', background: '#fff', border: '1px solid #e8e8e8' }}
                                     />
                                     <span style={{ fontWeight: 700, fontSize: '13px', color: '#1a1a2e' }}>{item.author.name}</span>
                                 </div>
@@ -228,6 +200,35 @@ const Notes = () => {
                     </Col>
                 ))}
             </Row>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         </div>
     );

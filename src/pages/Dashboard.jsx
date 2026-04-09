@@ -114,75 +114,7 @@ const Dashboard = () => {
     return (
         <div style={{ padding: '32px', background: '#ffffff', minHeight: '100vh', fontFamily: "'Inter', sans-serif" }}>
 
-            {/* HEADER SECTION */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '40px' }}>
-                {/* Search Bar */}
-                <div style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    width: '380px',
-                    border: '1px solid #FF987A',
-                    borderRadius: '6px',
-                    padding: '8px 16px',
-                    background: '#fff'
-                }}>
-                    <SearchOutlined style={{ color: '#FF5C00', fontSize: '18px', marginRight: '12px' }} />
-                    <input
-                        placeholder="Search"
-                        style={{
-                            border: 'none',
-                            outline: 'none',
-                            flex: 1,
-                            fontSize: '15px',
-                            color: '#1f1f1f',
-                            background: 'transparent'
-                        }}
-                    />
-                    <div style={{ display: 'flex', gap: '6px' }}>
-                        <div style={{ background: '#FFF0E6', color: '#FF5C00', padding: '2px 6px', borderRadius: '4px', fontSize: '13px', fontWeight: 600 }}>⌘</div>
-                        <div style={{ background: '#FFF0E6', color: '#FF5C00', padding: '2px 6px', borderRadius: '4px', fontSize: '13px', fontWeight: 600 }}>F</div>
-                    </div>
-                </div>
-
-                {/* Profile Utilities */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-                    {/* Notification */}
-                    <div style={{
-                        width: '42px',
-                        height: '42px',
-                        border: '1px solid #f0f0f0',
-                        borderRadius: '10px',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        position: 'relative',
-                        cursor: 'pointer'
-                    }}>
-                        <BellOutlined style={{ fontSize: '20px', color: '#595959' }} />
-                        <div style={{
-                            position: 'absolute',
-                            top: '10px',
-                            right: '10px',
-                            width: '6px',
-                            height: '6px',
-                            background: '#ff4d4f',
-                            borderRadius: '50%',
-                            border: '1px solid #fff'
-                        }}></div>
-                    </div>
-
-                    {/* Profile Dropdown */}
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}>
-                        <img
-                            src="https://api.dicebear.com/7.x/bottts/svg?seed=Harsh&backgroundColor=f0f0f0"
-                            alt="avatar"
-                            style={{ width: '42px', height: '42px', borderRadius: '50%', background: '#f5f5f5', objectFit: 'cover' }}
-                        />
-                        <Text style={{ fontWeight: 600, fontSize: '15px' }}>Alif Ramadan</Text>
-                        <DownOutlined style={{ fontSize: '12px', color: '#1f1f1f', fontWeight: 'bold' }} />
-                    </div>
-                </div>
-            </div>
+            {/* HEADER OVERRIDDEN GLOBALLY IN APP.JSX */}
 
             {/* SECTION 1: WELCOME */}
             <div style={{ marginBottom: '32px' }}>
@@ -213,18 +145,18 @@ const Dashboard = () => {
                             itemLayout="horizontal"
                             dataSource={resourcesData}
                             renderItem={(item) => (
-                                <List.Item extra={<Button type="link" size="small" style={{ color: '#ff5c00', fontWeight: 600 }}>Download</Button>} style={{ borderBottom: item.id !== 3 ? '1px solid #f0f0f0' : 'none', padding: '16px 0' }}>
+                                <List.Item style={{ borderBottom: item.id !== 3 ? '1px solid #f0f0f0' : 'none', padding: '20px 0' }}>
                                     <List.Item.Meta
                                         avatar={
-                                            <div style={{ width: '48px', height: '48px', background: '#f5f5f5', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                                            <div style={{ width: '52px', height: '52px', background: '#F5F5F5', borderRadius: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                                 {item.icon}
                                             </div>
                                         }
-                                        title={<div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                                            <Text style={{ fontWeight: 600, fontSize: '14px' }}>{item.title}</Text>
-                                            <Text type="secondary" style={{ fontSize: '12px', marginLeft: '20px' }}>{item.size}</Text>
+                                        title={<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: item.desc ? '0' : '6px' }}>
+                                            <Text style={{ fontWeight: 600, fontSize: '15px', color: '#1f1f1f' }}>{item.title}</Text>
+                                            <Text style={{ fontWeight: 600, fontSize: '13px', color: '#8c8c8c' }}>{item.size}</Text>
                                         </div>}
-                                        description={item.desc ? <Text type="secondary" style={{ fontSize: '12px', display: 'block', maxWidth: '300px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{item.desc}</Text> : null}
+                                        description={item.desc ? <Text style={{ fontSize: '13px', color: '#8c8c8c', display: 'block', marginTop: '6px' }}>{item.desc}</Text> : null}
                                     />
                                 </List.Item>
                             )}
